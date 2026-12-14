@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="Zuroku">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="app30c.webmanifest">
-<link rel="icon" href="icono30c-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icono30c-apple.png">
+<link rel="icon" href="zuroku-192.png" type="image/png">
+<link rel="apple-touch-icon" href="zuroku-apple.png">
 <script>try{var t=localStorage.getItem('c30-tema');if(t)document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <style>
 /* VOICE everyday collector tool, playful but tidy
@@ -1532,7 +1532,7 @@ $('#goals').addEventListener('change',e=>{const i=e.target.closest('[data-g]');i
   const g={list:SECS.map(s=>s.k).filter(k=>goalSecs.has(k)),t:Date.now()};
   if(CUR.propia)st.goal=g;else st.metas[CUR.id]=g;counts();queue()});
 // ---- Actualizaciones: compara esta versión con version.json del servidor ----
-const BUILD=23;
+const BUILD=24;
 $('#verTxt').textContent=BUILD;
 let lastCheck=0;
 async function checkUpdate(manual){
@@ -1848,6 +1848,9 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 // Solo se apuntan aquí los cambios que se notan al usarla (no los arreglos internos).
 // d:1 = solo para quien lleva su propia colección (no se enseña en «solo mirar» ni a los ayudantes).
 const NOV=[
+  {v:24,f:'14 dic',p:[
+    {e:'🎨',t:'<b>Icono nuevo</b> para Zuroku: cartas holográficas con su anillo de luz.'},
+    {e:'📱',d:1,t:'En el iPhone y el iPad el icono de la pantalla de inicio no cambia solo. Primero mira en Ajustes que tienes la <b>sesión iniciada en tu cuenta</b> (así tus cartas vuelven solas). Luego borra el icono antiguo y vuelve a añadir la app desde Safari: Compartir › Añadir a pantalla de inicio.'}]},
   {v:23,f:'26 nov',p:[
     {e:'🎴',t:'<b>Varias colecciones.</b> Toca el <b>sobre</b> de arriba (o el sobre pequeño junto al buscador): se rasga y salen tus colecciones. Elige una y la app entera pasa a esa colección.'},
     {e:'➕',d:1,t:'Con <b>Añadir colección</b> eliges del catálogo (Escarlata y Púrpura y Megaevolución, con fotos y precios). Las nuevas aparecen solas cuando salen.'},
