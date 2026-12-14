@@ -15,6 +15,7 @@ Qué comprueba:
   6. Que la app también va con el motor de Safari (el de iPhone y iPad): abre el sobre de
      colecciones y mira que salen.
   7. Que la lista de colecciones que se pueden añadir existe y está al día.
+  8. Que la «puerta» está cerrada: quien abre la web sin cuenta solo ve la pantalla de entrar.
 
 Cada revisión se apunta en el «diario» (rama «diario» del repositorio, archivo diario.json),
 que Miguel puede leer desde la app: Ajustes › Diario del vigilante.
@@ -56,7 +57,7 @@ DIAS_MAX = 2
 bien, arreglos, problemas, avisos = [], [], [], []
 registro = []  # para el diario: (tema, tipo, texto)
 TEMAS = {"revisar_web": "web", "revisar_precios": "precios", "revisar_app": "app", "revisar_iphone": "iphone",
-         "revisar_fotos": "fotos", "revisar_firebase": "firebase", "revisar_colecciones": "colecciones"}
+         "revisar_fotos": "fotos", "revisar_firebase": "firebase", "revisar_colecciones": "colecciones", "revisar_puerta": "puerta"}
 
 
 def descargar(url, cabeceras=None, tiempo=30):
@@ -177,6 +178,7 @@ def revisar_app():
             subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=False)
             nav = p.chromium.launch()
         ctx = nav.new_context(viewport={"width": 390, "height": 844})
+        ctx.add_init_script("try{localStorage.setItem('c30-robot','1')}catch(e){}")  # el robot pasa la puerta (como si hubiera entrado)
         pg = ctx.new_page()
         errores = []
         pg.on("pageerror", lambda e: errores.append(str(e)))
@@ -279,6 +281,7 @@ def revisar_iphone():
             return
         try:
             ctx = nav.new_context(**p.devices["iPhone 13"])
+            ctx.add_init_script("try{localStorage.setItem('c30-robot','1')}catch(e){}")  # el robot pasa la puerta (como si hubiera entrado)
             pg = ctx.new_page()
             errores = []
             pg.on("pageerror", lambda e: errores.append(str(e)))
@@ -321,6 +324,26 @@ def revisar_colecciones():
         avisos.append(f"Los precios de las colecciones del catálogo son del {dia.isoformat()} (llevan {dias} días sin actualizarse).")
     else:
         bien.append(f"Hay {len(lista)} colecciones para añadir, con precios del {dia.isoformat()}.")
+
+
+# ---------- 8. ¿Está cerrada la puerta para quien no tiene cuenta? ----------
+def revisar_puerta():
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path=CHROME) if os.path.exists(CHROME) else p.chromium.launch()
+        try:
+            pg = nav.new_context(viewport={"width": 390, "height": 844}).new_page()
+            pg.goto(WEB, wait_until="load", timeout=60000)
+            pg.wait_for_timeout(2500)
+            cerrada = pg.evaluate("(()=>{const d=document.getElementById('puerta');return !!d&&!d.hidden&&getComputedStyle(document.getElementById('grid')).display==='none'})()")
+            if cerrada:
+                bien.append("La puerta está cerrada: quien abre la web sin cuenta solo ve la pantalla de entrar.")
+            else:
+                problemas.append("La puerta está abierta: alguien sin cuenta puede ver la app por dentro.")
+        except Exception as e:
+            avisos.append(f"No he podido comprobar la puerta ({str(e).splitlines()[0][:160]}).")
+        finally:
+            nav.close()
 
 
 # ---------- Diario: lo que ve en cada revisión, para leerlo desde la app ----------
@@ -398,7 +421,7 @@ def resumen():
 
 
 if __name__ == "__main__":
-    for paso in (revisar_web, revisar_precios, revisar_app, revisar_iphone, revisar_fotos, revisar_firebase, revisar_colecciones):
+    for paso in (revisar_web, revisar_precios, revisar_app, revisar_iphone, revisar_fotos, revisar_firebase, revisar_colecciones, revisar_puerta):
         antes = {t: len(l) for t, l in (("ok", bien), ("arreglo", arreglos), ("aviso", avisos), ("mal", problemas))}
         try:
             paso()

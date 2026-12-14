@@ -314,6 +314,24 @@ input[type=text]{width:100%;min-height:44px;font:16px 'DM Sans',system-ui,sans-s
 .ab{padding:2px 16px 18px}
 .ab p{margin:0 0 12px;color:var(--mute)}
 .ab .steps{margin-top:4px}
+/* La puerta: sin cuenta solo se ve esto */
+.puerta{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0%,#3a1f7a 0%,#141032 55%,#0b0a1f 100%);color:#f3f2ff}
+.puerta[hidden]{display:none}
+html.cerrada body>:not(#puerta){display:none!important}
+html.cerrada,html.cerrada body{background:#0b0a1f}
+.pt-c{width:min(380px,100%);display:flex;flex-direction:column;gap:8px;text-align:center}
+.pt-logo{width:112px;height:112px;margin:0 auto 4px;border-radius:26px;box-shadow:0 12px 44px rgba(160,90,255,.5)}
+.pt-c h2{margin:0;font:italic 900 36px/1.05 'Tit Holo',sans-serif;text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(90deg,#ffd23f,#ff7ad9 55%,#7fc4ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em .05em 0}
+.pt-tx{margin:2px 0 10px;color:#cfcdf2;font-size:15.5px;line-height:1.45}
+.pt-c label{text-align:left;font-size:14px;font-weight:700;color:#cfcdf2;margin-top:4px}
+.pt-c input{height:50px;padding:0 14px;border-radius:14px;border:1px solid #4a4785;background:rgba(255,255,255,.08);color:#fff;font-size:16px}
+.pt-c input:focus{outline:2px solid #ffd23f;outline-offset:1px}
+.pt-in,.pt-new{min-height:52px;margin-top:8px;border-radius:14px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer}
+.pt-in{border:0;background:#ffd23f;color:#1a1640}
+.pt-new{border:1.5px solid rgba(255,255,255,.45);background:none;color:#fff}
+.pt-in:disabled,.pt-new:disabled{opacity:.6}
+.pt-lk{margin-top:4px;min-height:44px;border:0;background:none;color:#cfcdf2;font:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer}
+.pt-msg{min-height:1.4em;margin:2px 0 0;color:#ffd23f;font-size:14.5px;line-height:1.4}
 /* Diario del vigilante */
 .dn{margin:0 0 10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 .dn h4{margin:0 0 6px;font-size:15px}.dn h4 small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;margin-bottom:2px}
@@ -476,6 +494,21 @@ html.bloq,html.bloq body{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="puerta" id="puerta" hidden role="dialog" aria-modal="true" aria-labelledby="ptT">
+  <form class="pt-c" id="ptForm" autocomplete="on">
+    <img class="pt-logo" src="zuroku-192.png" alt="" width="112" height="112">
+    <h2 id="ptT">Zuroku</h2>
+    <p class="pt-tx" id="ptTx">Esta app es privada. Entra con tu cuenta para ver tus colecciones.</p>
+    <label for="ptEmail">Correo</label>
+    <input id="ptEmail" name="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <label for="ptPass">Contraseña</label>
+    <input id="ptPass" name="password" type="password" autocomplete="current-password">
+    <button class="pt-in" id="ptIn" type="submit">Entrar</button>
+    <button class="pt-new" id="ptNew" type="button" hidden>Crear mi cuenta</button>
+    <button class="pt-lk" id="ptForgot" type="button">¿Has olvidado la contraseña?</button>
+    <p class="pt-msg" id="ptMsg" role="status" aria-live="polite"></p>
+  </form>
+</div>
 <div class="rob" id="rob" hidden role="status"><span id="robTxt">Estás viendo una colección compartida · solo mirar</span><a id="robBack" href="./">Ir a mi colección</a></div>
 <div class="upd" id="upd" hidden role="status"><span>Hay una versión nueva de la app</span><button id="updBtn" type="button">Actualizar</button></div>
 <header class="cover band">
@@ -1117,7 +1150,7 @@ const APP=location.origin+location.pathname;
 const LSA='c30-cuenta',LSAY='c30-ayudo',LSHN='c30-nombres';
 let acct=null;try{acct=JSON.parse(localStorage.getItem(LSA)||'null')}catch(e){acct=null}
 if(acct&&(!acct.refresh||!acct.uid))acct=null;
-const saveAcct=()=>{try{acct?localStorage.setItem(LSA,JSON.stringify(acct)):localStorage.removeItem(LSA)}catch(e){}};
+const saveAcct=()=>{try{acct?localStorage.setItem(LSA,JSON.stringify(acct)):localStorage.removeItem(LSA)}catch(e){}puerta()};
 let hNames={};try{hNames=JSON.parse(localStorage.getItem(LSHN)||'{}')||{}}catch(e){hNames={}}
 let fbDoc={ayudantes:[],nombre:''};
 const linked=()=>FBON?!!acct:!!cfg.token;
@@ -1212,7 +1245,7 @@ async function sync(){
     if(reglasViejas)setSync('Error: faltan las reglas nuevas de Firebase · tus otras colecciones solo están en este aparato');
     else setSync('Sincronizado a las '+hora(),true)}
   catch(e){
-    if(FBON&&e&&e.status===401){acct=null;saveAcct();showSync();setSync('Tu sesión ha caducado · vuelve a entrar abajo')}
+    if(FBON&&e&&e.status===401){acct=null;saveAcct();showSync();setSync('Tu sesión ha caducado · vuelve a entrar abajo');$('#ptMsg').textContent='Tu sesión ha caducado: vuelve a entrar.'}
     else if(FBON&&e&&e.nodb)setSync('Falta crear la base de datos en Firebase');
     else if(FBON&&e&&e.status===403)setSync('Firebase no deja guardar · revisa las reglas de seguridad');
     else if(e&&e.status===401)setSync('La clave de GitHub ya no funciona · revísala abajo');
@@ -1243,17 +1276,17 @@ $('#syncNow').addEventListener('click',()=>{$('#syncMsg2').textContent='';sync()
 $('#disconnect').addEventListener('click',()=>{cfg={};try{localStorage.removeItem(LSC)}catch(e){}showSync();idle();$('#syncMsg').textContent='Desconectado. Tu colección sigue guardada en este aparato.'});
 
 // ---- Tu cuenta: entrar, crear cuenta, contraseña olvidada, confirmar el correo ----
-async function acDo(kind){
-  const msg=$('#acMsg'),em=$('#acEmail').value.trim().toLowerCase(),pw=$('#acPass').value;
+async function acDo(kind,em,pw,msg){
+  msg=msg||$('#acMsg');em=em!=null?em:$('#acEmail').value.trim().toLowerCase();pw=pw!=null?pw:$('#acPass').value;
   if(!em||!pw){msg.textContent='Escribe tu correo y tu contraseña.';return}
   if(!navigator.onLine){msg.textContent='Necesitas internet para entrar.';return}
   msg.textContent=kind==='new'?'Creando tu cuenta…':'Entrando…';
   try{
     const j=await fbAuth(kind==='new'?'signUp':'signInWithPassword',{email:em,password:pw,returnSecureToken:true});
-    startSession(j);$('#acPass').value='';
+    startSession(j);$('#acPass').value='';$('#ptPass').value='';
     if(kind==='new'){try{await fbAuth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:acct.id})}catch(e){}}
     else await checkVerified(false);
-    msg.textContent='';showSync();await sync();
+    msg.textContent='';showSync();if(AY)loadAyuda();await sync();
     $('#acMsg2').textContent=kind==='new'?'Cuenta creada. Tu colección ya está guardada en tu base de datos.':'Listo: este aparato ya está conectado.';
   }catch(e){msg.textContent=fbMsg(e)}}
 $('#acIn').addEventListener('click',()=>acDo('in'));
@@ -1369,6 +1402,29 @@ if(AY){
   setInterval(()=>{if(document.visibilityState==='visible')loadAyuda()},45000);
   setTimeout(loadAyuda,50);
 }
+// ---- La puerta: la app es privada. Sin cuenta solo se ve la pantalla de entrar ----
+// Pasan: quien ha entrado con su cuenta y quien abre un enlace de «solo mirar». Con una invitación
+// de ayudante (#ayudar=…) además se puede crear la cuenta. «c30-robot» lo usan el vigilante y las pruebas.
+function puertaCerrada(){if(!FBON||VER)return false;try{if(localStorage.getItem('c30-robot')==='1')return false}catch(e){}return !acct}
+function puerta(){
+  const el=document.getElementById('puerta');if(!el)return;
+  const cerrar=puertaCerrada();if(cerrar===!el.hidden)return;
+  el.hidden=!cerrar;document.documentElement.classList.toggle('cerrada',cerrar);
+  if(cerrar){
+    $('#ptNew').hidden=!AY;
+    $('#ptTx').textContent=AY?`${AY.de?AY.de+' te ha invitado':'Te han invitado'} a ayudar con sus colecciones. Entra con tu cuenta o, si aún no tienes, créala con el correo al que te invitaron.`:'Esta app es privada. Entra con tu cuenta para ver tus colecciones.'}
+  else{$('#ptMsg').textContent='';$('#ptPass').value='';if(el.dataset.nov){delete el.dataset.nov;novInicio()}}}
+async function ptDo(kind){
+  const em=$('#ptEmail').value.trim().toLowerCase(),pw=$('#ptPass').value,b=[$('#ptIn'),$('#ptNew')];
+  b.forEach(x=>x.disabled=true);try{await acDo(kind,em,pw,$('#ptMsg'))}finally{b.forEach(x=>x.disabled=false)}}
+$('#ptForm').addEventListener('submit',e=>{e.preventDefault();ptDo('in')});
+$('#ptNew').addEventListener('click',()=>ptDo('new'));
+$('#ptForgot').addEventListener('click',async()=>{
+  const msg=$('#ptMsg'),em=$('#ptEmail').value.trim();
+  if(!em){msg.textContent='Escribe arriba tu correo y vuelve a pulsar aquí.';$('#ptEmail').focus();return}
+  try{await fbAuth('sendOobCode',{requestType:'PASSWORD_RESET',email:em});msg.textContent='Si ese correo tiene cuenta, te llegará un mensaje para elegir una contraseña nueva (mira también en «Spam»).'}
+  catch(e){msg.textContent=fbMsg(e)}});
+puerta();
 // Vienes de una invitación y aún no habías entrado: te llevo a tu cuenta
 if(!RO&&location.hash==='#cuenta'){
   history.replaceState(null,'',location.pathname+location.search);
@@ -1532,7 +1588,7 @@ $('#goals').addEventListener('change',e=>{const i=e.target.closest('[data-g]');i
   const g={list:SECS.map(s=>s.k).filter(k=>goalSecs.has(k)),t:Date.now()};
   if(CUR.propia)st.goal=g;else st.metas[CUR.id]=g;counts();queue()});
 // ---- Actualizaciones: compara esta versión con version.json del servidor ----
-const BUILD=24;
+const BUILD=25;
 $('#verTxt').textContent=BUILD;
 let lastCheck=0;
 async function checkUpdate(manual){
@@ -1848,6 +1904,9 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 // Solo se apuntan aquí los cambios que se notan al usarla (no los arreglos internos).
 // d:1 = solo para quien lleva su propia colección (no se enseña en «solo mirar» ni a los ayudantes).
 const NOV=[
+  {v:25,f:'14 dic',p:[
+    {e:'🔒',t:'<b>Zuroku ahora es privada.</b> Quien abra la web sin cuenta solo ve la pantalla de entrar: ni cartas ni colecciones.'},
+    {e:'✉️',d:1,t:'Tu hermano y quien invites entran igual que siempre, con su enlace de invitación (ahí también pueden crear su cuenta).'}]},
   {v:24,f:'14 dic',p:[
     {e:'🎨',t:'<b>Icono nuevo</b> para Zuroku: cartas holográficas con su anillo de luz.'},
     {e:'📱',d:1,t:'En el iPhone y el iPad el icono de la pantalla de inicio no cambia solo. Primero mira en Ajustes que tienes la <b>sesión iniciada en tu cuenta</b> (así tus cartas vuelven solas). Luego borra el icono antiguo y vuelve a añadir la app desde Safari: Compartir › Añadir a pantalla de inicio.'}]},
@@ -1882,13 +1941,14 @@ function novVisto(){try{localStorage.setItem(LSNV,String(BUILD))}catch(e){}}
 $('#novOk').addEventListener('click',()=>{novVisto();novEl.close?novEl.close():novEl.removeAttribute('open')});
 novEl.addEventListener('close',novVisto);
 $('#verNov').addEventListener('click',()=>verNovedades(0,true));
-(()=>{let v=0;try{v=+localStorage.getItem(LSNV)||0}catch(e){}
+function novInicio(){let v=0;try{v=+localStorage.getItem(LSNV)||0}catch(e){}
   if(!v){let usada=false;try{usada=!!(localStorage.getItem(LS)||localStorage.getItem(LSA)||(LSVER&&localStorage.getItem(LSVER)))}catch(e){}
     if(!usada){novVisto();return}v=16}
-  if(v<BUILD){if(!verNovedades(v))novVisto()}})();
+  if(v<BUILD){if(!verNovedades(v))novVisto()}}
+if(puertaCerrada())$('#puerta').dataset.nov='1';else novInicio();
 // ---- Diario del vigilante (Ajustes): lo que revisa el robot y las notas de Claude ----
 const DIARIO='https://raw.githubusercontent.com/miguelbq90/coleccion30c/diario/diario.json';
-const TEMA={web:'Web publicada',precios:'Precios',app:'App en un móvil de prueba',iphone:'App en un iPhone de prueba',fotos:'Fotos de las cartas',firebase:'Cuentas y base de datos',colecciones:'Colecciones para añadir',otro:'Otros'};
+const TEMA={web:'Web publicada',precios:'Precios',app:'App en un móvil de prueba',iphone:'App en un iPhone de prueba',fotos:'Fotos de las cartas',firebase:'Cuentas y base de datos',colecciones:'Colecciones para añadir',puerta:'Puerta de entrada',otro:'Otros'};
 const APRENDE=[
   ['Web publicada','Tu app es una carpeta de archivos guardada en GitHub. GitHub Pages la «publica» para que se abra con un enlace. A veces GitHub tarda o falla al publicar y la web se queda con la versión anterior: el vigilante compara el número de versión guardado con el que se ve en la web y, si no coinciden, pide publicar otra vez.'],
   ['Precios','Un robot descarga cada mañana (y otra vez por la tarde) la guía pública de precios de Cardmarket y la guarda. Si lleva más de 2 días sin hacerlo, el vigilante lo vuelve a lanzar.'],
@@ -1896,7 +1956,8 @@ const APRENDE=[
   ['App en un iPhone de prueba','Lo mismo, con el motor de Safari (WebKit), que es el que usan el iPhone y el iPad aunque instales Chrome. Además abre el sobre para ver que se rasga y salen las colecciones.'],
   ['Fotos de las cartas','Las fotos vienen de otros servidores (Pokémon TCG API y TCGdex). Si fallan no es culpa de tu app: mientras tanto se ve el diseño de respaldo, y las que ya viste se guardan en el aparato.'],
   ['Cuentas y base de datos','Firebase (de Google) guarda tu colección para verla en todos tus aparatos. Las «reglas» son el portero: deciden quién puede leer o cambiar cada cosa. El vigilante comprueba que funciona y, sobre todo, que nadie sin permiso puede leerla.'],
-  ['Colecciones para añadir','El robot de precios también prepara las colecciones del catálogo: cartas, fotos y precios. El vigilante mira que la lista existe, que se descarga bien y que está al día.']];
+  ['Colecciones para añadir','El robot de precios también prepara las colecciones del catálogo: cartas, fotos y precios. El vigilante mira que la lista existe, que se descarga bien y que está al día.'],
+  ['Puerta de entrada','La web es pública (GitHub gratis no deja esconderla), pero la app tiene una «puerta»: sin cuenta solo se ve la pantalla de entrar. El vigilante abre la web como un desconocido y comprueba que no ve nada más. Tus datos, además, los protegen las reglas de Firebase.']];
 const ICO={ok:'✅',arreglo:'🔧',aviso:'⚠️',mal:'❌'};
 let diarioAt=0;
 function diaLargo(d){const hoy=new Date(),f=new Date(d+'T12:00:00');const n=Math.round((new Date(hoy.toDateString())-new Date(f.toDateString()))/864e5);
