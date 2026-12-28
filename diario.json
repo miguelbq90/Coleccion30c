@@ -1,7 +1,60 @@
 {
  "v": 1,
- "actualizado": "2026-12-27T23:39+01:00",
+ "actualizado": "2026-12-28T08:21+01:00",
  "dias": [
+  {
+   "d": "2026-12-28",
+   "r": [
+    {
+     "h": "08:21",
+     "ok": true,
+     "por": "revisión de cada 6 horas",
+     "it": [
+      {
+       "k": "web",
+       "s": "ok",
+       "m": "La web tiene la versión 25 y los últimos precios."
+      },
+      {
+       "k": "precios",
+       "s": "ok",
+       "m": "Precios de Cardmarket del 2026-12-27 (191 cartas)."
+      },
+      {
+       "k": "app",
+       "s": "ok",
+       "m": "La app (versión 25) abre bien, enseña las 191 cartas, 191 precios y funciona sin internet."
+      },
+      {
+       "k": "iphone",
+       "s": "ok",
+       "m": "En un iPhone de prueba (motor de Safari) la app abre bien y el sobre se abre con 2 colecciones dentro."
+      },
+      {
+       "k": "fotos",
+       "s": "ok",
+       "m": "Las fotos de las cartas cargan bien."
+      },
+      {
+       "k": "firebase",
+       "s": "ok",
+       "m": "Firebase funciona y la base de datos está cerrada a quien no tiene permiso."
+      },
+      {
+       "k": "colecciones",
+       "s": "ok",
+       "m": "Hay 23 colecciones para añadir, con precios del 2026-12-27."
+      },
+      {
+       "k": "puerta",
+       "s": "ok",
+       "m": "La puerta está cerrada: quien abre la web sin cuenta solo ve la pantalla de entrar."
+      }
+     ],
+     "url": "https://github.com/miguelbq90/Coleccion30c/actions/runs/52246877834"
+    }
+   ]
+  },
   {
    "d": "2026-12-27",
    "r": [
@@ -5619,183 +5672,6 @@
       }
      ],
      "url": "https://github.com/miguelbq90/Coleccion30c/actions/runs/46195402273"
-    }
-   ]
-  },
-  {
-   "d": "2026-11-27",
-   "r": [
-    {
-     "h": "00:56",
-     "ok": true,
-     "por": "a petición (precios nuevos o a mano)",
-     "it": [
-      {
-       "k": "web",
-       "s": "ok",
-       "m": "La web tiene la versión 23 y los últimos precios."
-      },
-      {
-       "k": "precios",
-       "s": "ok",
-       "m": "Precios de Cardmarket del 2026-11-26 (191 cartas)."
-      },
-      {
-       "k": "app",
-       "s": "ok",
-       "m": "La app (versión 23) abre bien, enseña las 191 cartas, 191 precios y funciona sin internet."
-      },
-      {
-       "k": "iphone",
-       "s": "ok",
-       "m": "En un iPhone de prueba (motor de Safari) la app abre bien y el sobre se abre con 2 colecciones dentro."
-      },
-      {
-       "k": "fotos",
-       "s": "ok",
-       "m": "Las fotos de las cartas cargan bien."
-      },
-      {
-       "k": "firebase",
-       "s": "ok",
-       "m": "Firebase funciona y la base de datos está cerrada a quien no tiene permiso."
-      },
-      {
-       "k": "colecciones",
-       "s": "ok",
-       "m": "Hay 23 colecciones para añadir, con precios del 2026-11-26."
-      }
-     ],
-     "url": "https://github.com/miguelbq90/Coleccion30c/actions/runs/45913747784"
-    },
-    {
-     "h": "02:55",
-     "ok": true,
-     "por": "revisión de cada 6 horas",
-     "it": [
-      {
-       "k": "web",
-       "s": "ok",
-       "m": "La web tiene la versión 23 y los últimos precios."
-      },
-      {
-       "k": "precios",
-       "s": "ok",
-       "m": "Precios de Cardmarket del 2026-11-26 (191 cartas)."
-      },
-      {
-       "k": "app",
-       "s": "ok",
-       "m": "La app (versión 23) abre bien, enseña las 191 cartas, 191 precios y funciona sin internet."
-      },
-      {
-       "k": "iphone",
-       "s": "ok",
-       "m": "En un iPhone de prueba (motor de Safari) la app abre bien y el sobre se abre con 2 colecciones dentro."
-      },
-      {
-       "k": "fotos",
-       "s": "ok",
-       "m": "Las fotos de las cartas cargan bien."
-      },
-      {
-       "k": "firebase",
-       "s": "ok",
-       "m": "Firebase funciona y la base de datos está cerrada a quien no tiene permiso."
-      },
-      {
-       "k": "colecciones",
-       "s": "ok",
-       "m": "Hay 23 colecciones para añadir, con precios del 2026-11-26."
-      }
-     ],
-     "url": "https://github.com/miguelbq90/Coleccion30c/actions/runs/45925219909"
-    },
-    {
-     "h": "16:19",
-     "ok": true,
-     "por": "a petición (precios nuevos o a mano)",
-     "it": [
-      {
-       "k": "web",
-       "s": "ok",
-       "m": "La web tiene la versión 23 y los últimos precios."
-      },
-      {
-       "k": "precios",
-       "s": "ok",
-       "m": "Precios de Cardmarket del 2026-11-26 (191 cartas)."
-      },
-      {
-       "k": "app",
-       "s": "ok",
-       "m": "La app (versión 23) abre bien, enseña las 191 cartas, 191 precios y funciona sin internet."
-      },
-      {
-       "k": "iphone",
-       "s": "ok",
-       "m": "En un iPhone de prueba (motor de Safari) la app abre bien y el sobre se abre con 2 colecciones dentro."
-      },
-      {
-       "k": "fotos",
-       "s": "ok",
-       "m": "Las fotos de las cartas cargan bien."
-      },
-      {
-       "k": "firebase",
-       "s": "ok",
-       "m": "Firebase funciona y la base de datos está cerrada a quien no tiene permiso."
-      },
-      {
-       "k": "colecciones",
-       "s": "ok",
-       "m": "Hay 23 colecciones para añadir, con precios del 2026-11-26."
-      }
-     ],
-     "url": "https://github.com/miguelbq90/Coleccion30c/actions/runs/46023664856"
-    },
-    {
-     "h": "17:58",
-     "ok": true,
-     "por": "revisión de cada 6 horas",
-     "it": [
-      {
-       "k": "web",
-       "s": "ok",
-       "m": "La web tiene la versión 23 y los últimos precios."
-      },
-      {
-       "k": "precios",
-       "s": "ok",
-       "m": "Precios de Cardmarket del 2026-11-26 (191 cartas)."
-      },
-      {
-       "k": "app",
-       "s": "ok",
-       "m": "La app (versión 23) abre bien, enseña las 191 cartas, 191 precios y funciona sin internet."
-      },
-      {
-       "k": "iphone",
-       "s": "ok",
-       "m": "En un iPhone de prueba (motor de Safari) la app abre bien y el sobre se abre con 2 colecciones dentro."
-      },
-      {
-       "k": "fotos",
-       "s": "ok",
-       "m": "Las fotos de las cartas cargan bien."
-      },
-      {
-       "k": "firebase",
-       "s": "ok",
-       "m": "Firebase funciona y la base de datos está cerrada a quien no tiene permiso."
-      },
-      {
-       "k": "colecciones",
-       "s": "ok",
-       "m": "Hay 23 colecciones para añadir, con precios del 2026-11-26."
-      }
-     ],
-     "url": "https://github.com/miguelbq90/Coleccion30c/actions/runs/46037867086"
     }
    ]
   }
